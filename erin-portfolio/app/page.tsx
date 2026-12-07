@@ -1,36 +1,35 @@
+import Image from "next/image";
 import { SiteHeader } from "@/components/site-header";
-import { Asterisk, Arrow } from "@/components/icons";
+import { Arrow } from "@/components/icons";
 import { ProjectGallery } from "@/components/project-gallery";
 import { ContactSection } from "@/components/contact-section";
+import { portfolio, projects, experiences, leadership, pageImage } from "@/lib/portfolio";
 
 export default function Home() {
   return (
     <>
       <a className="skip-link" href="#main-content">Skip to content</a>
+      <SiteHeader />
       <main id="main-content" tabIndex={-1}>
         <section id="home" className="hero" aria-labelledby="hero-title">
-          <SiteHeader />
-          <div className="hero-main">
-            <h1 id="hero-title">Graphic<br />designer.<br /><span>Visual thinker.</span></h1>
-            <div className="hero-symbol" aria-hidden="true"><Asterisk /></div>
-          </div>
-          <div className="hero-bottom">
-            <div className="hero-intro"><p>Hi, I’m Erin. A graphic designer and visual artist based in Bangkok.</p><p>Creating thoughtful identities and unexpected visual worlds.</p></div>
-            <a className="hero-cta" href="#work">View selected work <Arrow /></a>
-          </div>
+          <div className="hero-meta small-label"><span>Graphic design & visual communication</span><span>Portfolio / 2026</span></div>
+          <div className="hero-main"><h1 id="hero-title">Hi, I’m <em>Erin.</em><br />A curious mind.<br /><em className="pink-type">A visual storyteller.</em></h1><p>I observe the world around me and<br className="desktop-break" /> turn what I notice into visual ideas.</p><div className="hero-actions"><a className="button button-black" href="#work">Explore my work <Arrow diagonal /></a><a className="button button-outline" href="#about">About me</a></div></div>
+          <a className="scroll-link small-label" href="#work">(Scroll to explore)<svg width="15" height="20" viewBox="0 0 20 24" fill="none" aria-hidden="true"><path d="M10 3v17m-6-6 6 6 6-6" /></svg></a>
         </section>
-
-        <section id="about" className="about section" aria-labelledby="about-title">
-          <div className="about-side"><p className="section-label">About me</p></div>
-          <div className="about-content"><h2 id="about-title">A curious mind.<br />A different<br className="desktop-break" /> perspective.</h2><div className="about-copy"><p>I work with visual communication to shape ideas, build identities, and create meaningful visual experiences.</p><p>With a strong interest in typography and a playful approach to artistic experimentation, I explore how form, composition, and visual language can create new ways of seeing the familiar.</p><p>Based in Bangkok, I move between the clarity of graphic design and the freedom of visual art. Different ways of making. The same curiosity at heart.</p></div><ul className="about-disciplines" aria-label="Design disciplines"><li>Graphic design</li><li>Art direction</li><li>Visual exploration</li></ul></div>
-        </section>
-
-        <section id="work" className="work section" aria-labelledby="work-title">
-          <div className="section-heading"><h2 id="work-title">Selected work</h2></div>
+        <div className="discipline-strip" aria-label="Design disciplines">{["Brand identity", "Packaging design", "Digital illustration", "Visual communication"].map(item => <span key={item}>{item}</span>)}</div>
+        <section id="work" className="work" aria-labelledby="work-title">
+          <aside className="work-sidebar"><div className="work-sidebar-inner"><p className="small-label accent">01—{projects.length} / Selected projects</p><h2 id="work-title">Selected<br /><em>work.</em></h2><p className="work-intro">A selection of branding, packaging, and visual explorations.</p><a className="text-link" href="#about">A little about me <Arrow diagonal /></a></div></aside>
           <ProjectGallery />
-          <p className="work-footnote">A selection of independent concepts.</p>
         </section>
-
+        <section id="about" className="about section" aria-labelledby="about-title">
+          <div className="about-heading"><h2 id="about-title">Curiosity is<br /><em>where it starts.</em></h2><div className="about-intro"><p className="small-label accent">Palae Thwe / Erin</p><p>{portfolio.bio}</p><a href="/erin-resume.pdf" className="text-link" download="Palae-Thwe-Resume.pdf">Download my résumé <Arrow diagonal /></a></div></div>
+          <div className="about-details"><div className="portrait"><Image src="/images/portfolio/erin-portrait.jpg" alt="Palae Thwe, also known as Erin" width={544} height={800} sizes="(max-width: 760px) 70vw, 24vw" /></div><div className="profile-details"><div className="profile-row"><h3 className="small-label">Education</h3><div><h4>Bachelor of Fine Arts</h4><p>Creative Communication Design<br />Assumption University · 2022–2026<br />Graduated · 2026</p></div></div><div className="profile-row"><h3 className="small-label">Design disciplines</h3><p>{portfolio.coursework.join(" · ")}</p></div><div className="profile-row"><h3 className="small-label">My toolkit</h3><p>{portfolio.software.join(" · ")}</p></div><div className="profile-row"><h3 className="small-label">Strengths</h3><p>{portfolio.skills.join(" · ")}</p></div><div className="profile-row"><h3 className="small-label">Languages</h3><p>{portfolio.languages.join(" & ")}</p></div></div></div>
+        </section>
+        <section id="experience" className="experience section" aria-labelledby="experience-title">
+          <div className="section-topline"><h2 id="experience-title">Learning by <em>doing.</em></h2><span className="small-label">Experience & recognition</span></div>
+          <div className="resume-table">{experiences.map(item => <article className="resume-row" key={item.title}><p className="small-label">{item.period}</p><div><h3>{item.title}</h3><p className="resume-role">{item.role}</p></div><p>{item.description}</p></article>)}<article className="resume-row"><p className="small-label">Awards</p><div><h3>BabyLovett</h3><p className="resume-role">Packaging & pop-up design</p></div><p>Second Prize Overall for packaging design and a Consolation Prize for pop-up booth design.</p></article><article className="resume-row"><p className="small-label">Scholarship</p><div><h3>University Scholarship</h3><p className="resume-role">BFA · Creative Communication Design</p></div><p>Awarded a university scholarship in recognition of academic excellence and creative achievement.</p></article></div>
+          <div className="leadership"><h3>Beyond the <em>classroom.</em></h3><div className="leadership-grid">{leadership.map(item => <article key={item.title}><h4>{item.title}</h4><p className="resume-role">{item.role}</p><p>{item.description}</p></article>)}</div><details className="leadership-art"><summary>Explore community & leadership work <Arrow diagonal /></summary><div>{[60, 61, 62].map(page => <Image key={page} src={pageImage(page)} alt={`Community and leadership portfolio, page ${page}`} width={1600} height={1131} sizes="(max-width: 760px) 100vw, 60vw" />)}</div></details></div>
+        </section>
         <ContactSection />
       </main>
     </>

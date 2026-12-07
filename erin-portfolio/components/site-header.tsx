@@ -1,20 +1,23 @@
 "use client";
-
 import { useState } from "react";
+import Link from "next/link";
+import { Arrow } from "./icons";
 
-export function SiteHeader() {
+export function SiteHeader({ projectPage = false }: { projectPage?: boolean }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const base = projectPage ? "/" : "";
+  const close = () => setMenuOpen(false);
   return (
     <header className="site-header">
-      <a className="wordmark" href="#home" aria-label="Erin home" onClick={() => setMenuOpen(false)}>Erin<span>.</span></a>
-      <button className="menu-toggle" aria-label={menuOpen ? "Close navigation" : "Open navigation"} aria-expanded={menuOpen} aria-controls="main-nav" onClick={() => setMenuOpen(!menuOpen)}>
-        <span>{menuOpen ? "Close" : "Menu"}</span><span aria-hidden="true">{menuOpen ? "−" : "+"}</span>
-      </button>
-      <nav id="main-nav" aria-label="Main navigation" className={menuOpen ? "navigation is-open" : "navigation"}>
-        <a href="#work" onClick={() => setMenuOpen(false)}>Work</a>
-        <a href="#about" onClick={() => setMenuOpen(false)}>About</a>
-        <a href="#contact" onClick={() => setMenuOpen(false)}>Contact<svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" /></svg></a>
+      <Link className="wordmark" href={`${base}#home`} aria-label="Erin home" onClick={close}>erin.</Link>
+      <button className="menu-toggle" aria-expanded={menuOpen} aria-controls="main-nav" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? "Close −" : "Menu +"}</button>
+      <nav id="main-nav" aria-label="Main navigation" className={`navigation${menuOpen ? " is-open" : ""}`}>
+        <Link href={`${base}#work`} onClick={close}>(Work)</Link>
+        <Link href={`${base}#about`} onClick={close}>(About)</Link>
+        <Link href={`${base}#experience`} onClick={close}>(Experience)</Link>
+        <Link className="mobile-contact" href={`${base}#contact`} onClick={close}>(Contact)</Link>
       </nav>
+      <Link className="button button-black header-contact" href={`${base}#contact`}>Get in touch <Arrow diagonal /></Link>
     </header>
   );
 }

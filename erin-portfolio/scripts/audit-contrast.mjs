@@ -33,13 +33,14 @@ assert.equal(contrast("#fff", "#fff"), 1);
 assert.ok(Math.abs(contrast("#777777", "#ffffff") - 4.478) < 0.001);
 
 const textPairs = [
-  ["Hero, navigation and menu", "white", "red"],
-  ["Main content and dialog text", "black", "white"],
-  ["Secondary text and project captions", "muted", "white"],
-  ["Contact and footer text", "white", "black"],
-  ["Secondary footer text", "muted-inverse", "black"],
-  ["Contact accent and hover text", "purple", "black"],
-  ["Selected text and next-project navigation", "black", "purple"],
+  ["Main content and navigation", "black", "white"],
+  ["Hero headings and body", "black", "pink-soft"],
+  ["Hero accent text", "accent", "pink-soft"],
+  ["Section accent text", "accent", "white"],
+  ["Secondary text and artwork captions", "muted", "white"],
+  ["Primary buttons", "white", "black"],
+  ["Primary button hover", "white", "accent"],
+  ["Contact, selected filters and selection", "black", "pink"],
 ];
 
 let failed = false;

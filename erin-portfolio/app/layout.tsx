@@ -1,18 +1,9 @@
 import type { Metadata } from "next";
 import "./globals.css";
-
 export const metadata: Metadata = {
-  title: "Erin — Graphic Designer & Visual Artist, Bangkok",
-  description: "Erin is a Bangkok-based graphic designer and visual artist. Exploring thoughtful identities, expressive typography, and unexpected visual worlds.",
-  openGraph: {
-    title: "Erin — A curious mind. A different perspective.",
-    description: "Graphic designer & visual artist based in Bangkok, Thailand.",
-    type: "website",
-    locale: "en_US",
-  },
+  title: "Erin / Palae Thwe — Graphic Design & Visual Communication",
+  description: "Selected branding, packaging, visual design, and illustration by Palae Thwe (Erin), a Creative Communication Design graduate from Assumption University.",
+  openGraph: { title: "Erin / Palae Thwe — Selected Work", description: "Brand identities, thoughtful packaging, and visual stories. Explore Erin’s design portfolio.", type: "website", locale: "en_US" },
   icons: { icon: "/icon.svg" },
 };
-
-export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return <html lang="en"><body>{children}</body></html>;
-}
+export default function RootLayout({ children }: { children: React.ReactNode }) { return <html lang="en"><body>{children}</body></html>; }
